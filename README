@@ -1,0 +1,18 @@
+
+mtio.py is a python module which wraps ioctl calls for common tape drive
+operations.  For portability, it requires a C program, mtio.c, which
+generates a python module, mtioctl.py, which contains the values for mt
+ioctl values like MTOFFL and flag tests like BOT.  I have no idea how
+standard those ioctl values are, so to be safe they are generated for a
+particular OS version with the C program.
+
+Build the C program with 'make mtio', then run it:
+
+   mtio > mtioctl.py
+
+The python wrapper interface is in mtio.py, which depends on mtioctl.py.
+
+Gary Granger
+NCAR/UCAR
+2006-06-23
+granger@ucar.edu
